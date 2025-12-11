@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ガチャサイトファイルZIPダウンロード</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.0/jszip.min.js"></script>
+</head>
+<body>
+<h1>ガチャサイトファイルをダウンロード</h1>
+<button id="downloadBtn">ZIPをダウンロード</button>
+
+<script>
+const downloadBtn = document.getElementById('downloadBtn');
+downloadBtn.addEventListener('click', () => {
+  const zip = new JSZip();
+
+  // gacha.html
+  zip.file("gacha.html", `<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ガチャゲーム</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<h1>ガチャを回そう！</h1>
+<button id="gachaButton">ガチャを回す</button>
+<div id="result"></div>
+<img id="animation" src="" alt="アニメーション">
+<script src="script.js"></script>
+</body>
+</html>`);
+
+  // style.css
+  zip.file("style.css", `body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    padding: 50px;
+    background: #f0f0f0;
+}
+button {
+    padding: 15px 30px;
+    font-size: 18px;
+    cursor: pointer;
+}
+#result {
+    margin-top: 30px;
+    font-size: 24px;
+    font-weight: bold;
+}
+#animation {
+    margin-top: 20px;
+    width: 200px;
+    height: 200px;
+    display: none;
+}`);
+
+  // script.js
+  zip.file("script.js", `const button = document.getElementById('gachaButton');
+const resultDiv = document.getElementById('result');
+const animationImg = document.getElementById('animation');
+
+button.addEventListener('click', () => {
+    animationImg.style.display = 'none';
+    const rand = Math.random() * 100;
+    let resultText = '';
+    let animationSrc = '';
+
+    if (rand < 5) {
+        resultText = '大当たり！';
+        animationSrc = 'https://media.giphy.com/media/26tOZ42Mg6pbTUPHW/giphy.gif';
+    } else if (rand < 30) {
+        resultText = 'あたり！';
+        animationSrc = 'https://media.giphy.com/media/l0HlNQ03J5JxX6lva/giphy.gif';
+    } else {
+        resultText = 'はずれ…';
+    }
+
+    resultDiv.textContent = resultText;
+
+    if (animationSrc) {
+        animationImg.src = animationSrc;
+        animationImg.style.display = 'block';
+    }
+});`);
+
+  zip.generateAsync({type:"blob"}).then(function(content) {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(content);
+      a.download = "gacha_site_files.zip";
+      a.click();
+  });
+});
+</script>
+</body>
+</html>
